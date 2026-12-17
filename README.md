@@ -10,7 +10,7 @@ Live site: https://jupiicham.github.io/tutto/ (GitHub Pages serves the `docs/` f
 - `cards/*.jpg`: the 13 card images, 400×560 (5:7). They are bonus_200 to bonus_600, stop, fireworks, straight, double, plus_minus, clover, card_back and winner. Replace a picture by saving a new file under the same name.
 - `docs/index.html`: **generated, don't edit.** It's the site version: `index.html` plus the card images built in as base64. `tools/autopush.ps1` makes it automatically by adding `Object.assign(CARD_SVGS,{...})` just before `const SVG_KEY=` and a `.card>img` CSS rule.
 - `tools/autopush.ps1`: the watcher. Whenever `index.html` or a card changes, it rebuilds `docs/index.html`. A few seconds after any file stops changing, it commits and pushes to GitHub. A Windows task called "Tutto auto-push" starts it at login. Its log is `tools/autopush.log`.
-- `tools/install-autopush.ps1` / `tools/uninstall-autopush.ps1`: add or remove that login task.
+- `tools/install-autopush.ps1` / `tools/uninstall-autopush.ps1`: add or remove that login task. To pause it until the next login, run `Stop-ScheduledTask 'Tutto auto-push'`. To start it again, run `Start-ScheduledTask 'Tutto auto-push'`.
 
 ## How the app works
 
